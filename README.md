@@ -11,13 +11,17 @@ A gentle, faith-based cycle companion for teens (13+) and women: track your cycl
 
 ## Stack
 
-Expo (SDK 58) + TypeScript, Expo Router, react-native-svg. Local-only data (SQLite + Drizzle arrives in Phase 2). No backend.
+Expo (SDK 58) + TypeScript, Expo Router, react-native-svg, expo-sqlite (on-device only). No backend.
+
+Requires Node 22 (`nvm use` reads `.nvmrc`).
 
 ## Run it
 
 ```bash
+nvm use
 npm install
 npx expo start
+npm test        # cycle engine tests
 ```
 
 Scan the QR code with your iPhone camera to open it in **Expo Go**, or press `w` to open it in a web browser.
@@ -30,14 +34,15 @@ src/
     (tabs)/       Today, Calendar, Learn, Me
   components/     shared UI (BText, Screen, CycleRing, ...)
   content/        encouragements and guidance (draft, needs review)
-  domain/         pure logic: cycle phases, predictions
+  data/           on-device SQLite storage and the CycleProvider
+  domain/         pure logic: dates, phases, the cycle engine (tested)
   theme/tokens.ts Lavender & Dusk design tokens
 ```
 
 ## Build phases
 
-1. Skeleton: tabs, theme, Today screen with sample data ← **done**
-2. Cycle core: log periods, cycle engine with tests, calendar
+1. Skeleton: tabs, theme, Today screen ← **done**
+2. Cycle core: log periods, cycle engine with tests, calendar ← **done**
 3. Today + daily check-in
 4. Encouragements library + Learn
 5. Polish and safety: onboarding, Face ID lock, delete all data

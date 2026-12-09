@@ -6,6 +6,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { CycleDataProvider } from '@/data/CycleProvider';
 import { palette } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync();
@@ -25,11 +26,11 @@ export default function RootLayout() {
   if (!loaded && !error) return null;
 
   return (
-    <>
+    <CycleDataProvider>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{ headerShown: false, contentStyle: { backgroundColor: palette.mist } }}
       />
-    </>
+    </CycleDataProvider>
   );
 }

@@ -22,7 +22,9 @@ export function CycleRing({ day, cycleLength, ranges, size = 200 }: Props) {
   const gap = 4;
 
   // The whole ring is rotated -90deg (see styles.rotated) so day 1 starts at the top.
-  const markerAngle = ((day - 0.5) / cycleLength) * 2 * Math.PI;
+  // A late period parks the marker at the end of the ring.
+  const markerDay = Math.min(day, cycleLength);
+  const markerAngle = ((markerDay - 0.5) / cycleLength) * 2 * Math.PI;
   const mx = c + r * Math.cos(markerAngle);
   const my = c + r * Math.sin(markerAngle);
   const current = ranges.find((x) => day >= x.startDay && day <= x.endDay);

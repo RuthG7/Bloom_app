@@ -79,6 +79,17 @@ export const guidance: Record<Phase, Guidance> = {
   },
 };
 
+/** The big line at the top of Today. */
+export const headlines: Record<Phase, string> = {
+  menstrual: 'Be gentle with yourself today',
+  follicular: 'Something fresh is blooming',
+  ovulation: 'You were made with care',
+  luteal: 'Slow down and be kind to yourself',
+};
+
+/** Shown before she has logged a period. */
+export const welcomeEncouragement: Encouragement = encouragements[2];
+
 export function encouragementFor(phase: Phase): Encouragement {
   return encouragements.find((e) => e.phase === phase) ?? encouragements[0];
 }
